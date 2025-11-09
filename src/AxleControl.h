@@ -25,7 +25,7 @@ class AxleControl{
         }
 
         void move(double distance, uint16_t speedMMperMin, bool direction, uint8_t microstep); // Переместить каретку относительно текущего положения
-        void moveToPosition(uint16_t targetPos, uint16_t speedMMperMin,  uint8_t microstep); // Переместить картеку в определнную точку
+        void moveToPosition(double targetPos, uint16_t speedMMperMin,  uint8_t microstep); // Переместить картеку в определнную точку
         void avtoHome(); // Превести каретку в координату 0
         void stop(); // Резко остановить движение
 

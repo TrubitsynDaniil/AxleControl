@@ -26,22 +26,22 @@
 #define xWorkStart 0
 
 // Мотор оси Y 
-// #define STEP_PIN_Y 
-// #define DIR_PIN_Y 
-// #define ENABLE_PIN_Y 
-// #define RST_SLP_Y 
-// #define M0_Y 
-// #define M1_Y 
-// #define M2_Y 
-// #define LIMIT_Y_PIN 
+#define STEP_PIN_Y 22
+#define DIR_PIN_Y 23
+#define ENABLE_PIN_Y 2 
+#define RST_SLP_Y 5
+#define M0_Y 13
+#define M1_Y 15
+#define M2_Y 0
+#define LIMIT_Y_PIN 39  // вход, только INPUT
 
-// #define LEAD_Y 8
-// #define stepsPerRevolution_y 200
-// #define accelerationMmS2_y  80
-// #define UP 0
-// #define DOWN 1
-// #define maximumDownY 300
-// #define yWorkStart 0
+#define LEAD_Y 8
+#define stepsPerRevolution_y 200
+#define accelerationMmS2_y  80
+#define BACK 0
+#define FORWARD 1
+#define maximumDownY 400
+#define yWorkStart 0
 
 // Мотор оси Z  
 #define STEP_PIN_Z 12
@@ -65,6 +65,11 @@ AxleControl axleX(STEP_PIN_X, DIR_PIN_X, ENABLE_PIN_X,
     M2_X, LIMIT_X_PIN, LEAD_X, 
     stepsPerRevolution_x, accelerationMmS2_x, maximumDownX); // 1 - Вправо. 0 - Влево
 
+AxleControl axleY(STEP_PIN_Y, DIR_PIN_Y, ENABLE_PIN_Y,
+    RST_SLP_Y, M0_Y, M1_Y,
+    M2_Y, LIMIT_Y_PIN, LEAD_Y, 
+    stepsPerRevolution_y, accelerationMmS2_y, maximumDownY); // 1 - Вперед . 0 - Назад
+
 AxleControl axleZ(STEP_PIN_Z, DIR_PIN_Z, ENABLE_PIN_Z,
    RST_SLP_Z, M0_Z, M1_Z,
    M2_Z, LIMIT_Z_PIN, LEAD_Z, 
@@ -78,6 +83,7 @@ void setup() {
     // delay(10000);
     // axleZ.move(70, 900, 0, 5);
     // axleX.move(150, 900, 0, 5);
+    //axleY.move(10, 3600, 0, 5);
 }
 
 
@@ -96,15 +102,22 @@ void loop() {
     // if(Serial.available()){
     //     int mm = Serial.parseInt();
     //     int diri = Serial.parseInt();
-
-    //     axleX.move(mm, 3600, diri, 5);
+    //     Serial.println("Ok");
+    //     if(mm == 9){
+    //         axleY.avtoHome();
+    //     }
+    //     else{
+    //         axleY.move(mm, 3600, diri, 5);
+    //     }
     // }
 
     axleZ.move(85, 900, 1, 5);
     axleX.move(250, 3600, 1, 5);
+    axleY.move(250, 3600, 1, 5);
     delay(8000);
     axleZ.move(85, 900, 0, 5);
     axleX.move(250, 3600, 0, 5);
+    axleY.move(250, 3600, 0, 5);
     delay(8000);
 }
 
