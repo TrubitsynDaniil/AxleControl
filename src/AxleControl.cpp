@@ -4,7 +4,7 @@ bool AxleControl::engineInitialized = false;
 FastAccelStepperEngine AxleControl::engine;
 
 // Функция иницилизации драйвера
-void AxleControl::hardwareInit(){
+void AxleControl::begin(){
     pinMode(ENABLE_PIN, OUTPUT);
     pinMode(DIR_PIN, OUTPUT);
     pinMode(STEP_PIN, OUTPUT);  
@@ -27,6 +27,14 @@ void AxleControl::hardwareInit(){
     }
 }
 
+void AxleControl::enable(){
+    stepper->enableOutputs(); 
+}
+
+void AxleControl::disable(){
+    stepper->disableOutputs(); 
+}
+
 void AxleControl::setDirection(bool dir){
     digitalWrite(DIR_PIN, dir);
 }
@@ -42,10 +50,6 @@ void AxleControl::moveCarriage(double distance, uint16_t speedMMperMin, bool dir
     uint16_t mmS = speedMMperMin / 60;
     uint16_t speedSteps = mmS * ((stepsPerRevolution *  microStep ) / lead);
     uint16_t accelerationSteps = acceleration * ((stepsPerRevolution * microStep) / lead);
-
-    Serial.print("totalSteps:"); Serial.println(totalSteps);
-    Serial.print("speedSteps:"); Serial.println(speedSteps);
-    Serial.print("accelSteps:"); Serial.println(accelerationSteps);
 
     // ~~~~~~~~~~~~~~~~ Совершаем движение ~~~~~~~~~~~~~~~~
     stepper->setSpeedInHz(speedSteps);         // скорость (шагов в секунду)
@@ -90,10 +94,13 @@ void AxleControl::moveToPosition(double targetPos, uint16_t speedMMperMin){
     move(distance, speedMMperMin, dir); // Выполняем движение
 }
 
-// false концевик со стороны мотора; true концевик на протовоположной стороне от мотора
-void AxleControl::avtoHome(bool invert){
+void AxleControl::setCurrentPosition(double mm){
+    position = mm;
+}
+
+void AxleControl::autoHome(bool invert){
     uint16_t speed;
-    if(lead == 2){
+    if(lead <= 4){
         speed = 900;
     }
     else{
@@ -101,7 +108,6 @@ void AxleControl::avtoHome(bool invert){
     }
     moveCarriage(5.0, speed, !invert); // Растояние, скорость, направление
     delay(1000);
-    Serial.println("Start");
     moveCarriage(maxTravel + 5, speed, invert);
 
     unsigned long start = millis();
@@ -110,7 +116,6 @@ void AxleControl::avtoHome(bool invert){
         if (limitSwitch.press()) {
             stop();
             position = 0;
-            Serial.println("Conect");
             return;
         }
     }
@@ -122,11 +127,13 @@ bool AxleControl::isRunning() {
     return stepper ? stepper->isRunning() : false;
 }
 
+double AxleControl::getPosition(){
+    return position;
+}
+
 void AxleControl::stop(){
     stepper->stopMove();
     stepper->disableOutputs();  // EN неактивен → катушки обесточены
-    delay(1000);
-    stepper->enableOutputs();   // EN активен → мотор под током
 }
 
 

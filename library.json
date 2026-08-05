@@ -1,0 +1,23 @@
+{
+  "name": "AxleControl",
+  "version": "1.0.0",
+  "description": "Arduino library for controlling linear stepper motor axes",
+  "keywords": [
+    "stepper",
+    "cnc",
+    "linear-axis",
+    "motor-control"
+  ],
+  "authors": [
+    {
+      "name": "Даниил Трубицын"
+    }
+  ],
+  "license": "MIT",
+  "frameworks": "arduino",
+  "platforms": "*",
+  "dependencies": {
+    "gin66/FastAccelStepper": "^0.31.0",
+    "GyverLibs/EncButton": "^1.4.0"
+  }
+}
