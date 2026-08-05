@@ -14,25 +14,25 @@
 #define maxReturnHomeTimeSec 15
 
 
-AxleControl axleX(STEP_PIN, DIR_PIN, ENABLE_PIN,
+AxleControl axis(STEP_PIN, DIR_PIN, ENABLE_PIN,
                   MICRO_STEP, LIMIT_PIN, LEAD, 
                   stepsPerRevolution, accelerationMmS2, maximumDis, 
                   maxReturnHomeTimeSec); 
 
 void setup() {
-    axleX.begin(); 
-    axleX.move(100, 3600 * 3, 1);
+    axis.begin(); 
+    axis.move(100, 3600, 1);
 }
 
 void loop() {
-    if (axleX.isRunning()) {
+    if (axis.isRunning()) {
         // мотор ещё движется, можно ничего не делать
     } else {
         // движение завершено
         static bool done = false;
         if (!done) {
             Serial.print("Done. Position: ");
-            Serial.println(axleX.getPosition());
+            Serial.println(axis.getPosition());
             done = true;
         }
     }
