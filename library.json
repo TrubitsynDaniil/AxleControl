@@ -18,6 +18,6 @@
   "platforms": "*",
   "dependencies": {
     "gin66/FastAccelStepper": "^0.31.0",
-    "GyverLibs/EncButton": "^1.4.0"
+    "GyverLibs/EncButton": "*"
   }
 }
